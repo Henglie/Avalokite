@@ -16,6 +16,14 @@ One core, a thousand avatars. An open-source Browser Hypervisor.
 
 ---
 
+## North Star
+
+**Become the strongest open-source Browser Hypervisor.**
+
+No black-box anti-detect fingerprint browsers, and no heavy virtual machines: at the browser semantic layer, make isolation, takeover, editing, deconstruction, freezing and automation the freest, most honest and most composable in the open-source world. An avatar can be a real browser, a Playwright kernel, or any local client; users always keep control of — and visibility into — their own browsers.
+
+---
+
 ## Overview
 
 **Avalokite** is an open-source, strictly local, zero-telemetry **Browser Hypervisor**. Instead of heavy hardware virtualization or closed-source anti-detect black boxes, it operates at the browser semantic layer:
