@@ -1,0 +1,13 @@
+# 换行符策略。规范硬规则：bat/cmd 必须 CRLF，否则 cmd 按字节缓存读偏移，
+# 遇到 chcp 65001 会跨多字节行错位，把注释片段当命令执行。
+
+* text=auto
+
+*.bat  text eol=crlf
+*.cmd  text eol=crlf
+*.sh   text eol=lf
+
+*.png  binary
+*.jpg  binary
+*.ico  binary
+*.wasm binary

@@ -1,0 +1,44 @@
+/* Load after controls.css/refinement.css. JS owns only these private paint
+   variables and attributes. Container overflow/containing blocks and children
+   are untouched. Replaced media alone gets a matching clip. Outline/focus paint
+   uses the same SVG curve; author border and outline widths survive.
+   Unsupported paint and semantic circles never receive data-cc-rendered; M3
+   capsules keep their circular cap and only ease the line/arc junction, while
+   sub-16px pills keep authored circular arcs.
+   Source paint states are sampled atomically; spatial CSS motion stays native. */
+@media screen and (forced-colors: none) {
+  [data-cc-rendered], [data-cc-measure] {
+    transition-property: var(--cc-transition, none) !important;
+  }
+  [data-cc-rendered]:not([data-cc-measure]) {
+    background-color: transparent !important;
+    background-image: none !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    outline-color: transparent !important;
+    border-image-source: var(--cc-image) !important;
+    border-image-slice: 0 fill !important;
+    border-image-width: 0 !important;
+    border-image-outset: var(--cc-outset, 0px) !important;
+    border-image-repeat: stretch !important;
+  }
+  [data-cc-media]:not([data-cc-measure]), [data-cc-content]:not([data-cc-measure]) {
+    clip-path: var(--cc-clip);
+    border-radius: 0 !important;
+  }
+  select[data-cc-select][data-cc-rendered]:not([data-cc-measure]) {
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    /* Preserve the native indicator gutter as effective end padding. The
+       authored start/block padding, text area and hit target remain intact. */
+    padding-inline-end: var(--cc-select-end) !important;
+    min-height: var(--cc-select-height) !important;
+  }
+}
+
+/* Library port: sample the authored native select padding without a transition. */
+@media screen and (forced-colors: none) {
+  html.reduce-motion select[data-cc-measure], html.reduce-motion select[data-cc-select][data-cc-rendered] {
+    transition-property: none !important;
+  }
+}

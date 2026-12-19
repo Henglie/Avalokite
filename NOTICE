@@ -1,0 +1,141 @@
+Avalokite (观世音)
+Copyright 2026 Henglie (EternalBlaze) and Avalokite Contributors
+
+Licensed under the Apache License, Version 2.0.
+Full text: http://www.apache.org/licenses/LICENSE-2.0
+A copy is included in the LICENSE file at the root of this distribution.
+
+================================================================================
+Third-Party Notices
+================================================================================
+
+This product includes or may be distributed with software developed by third
+parties. Each component is listed below with its purpose, license, and upstream
+source. Inclusion in this NOTICE does not imply endorsement.
+
+--------------------------------------------------------------------------------
+1. Tauri v2 & Rust Ecosystem Crates
+--------------------------------------------------------------------------------
+
+  Purpose:    Desktop application shell (WebView2 on Windows), async runtime,
+              CDP WebSocket client, CLI argument parsing, pure-Rust AES-256-GCM
+              / PBKDF2-SHA256 / ZIP packaging, and Win32 FFI bindings.
+  Licenses:   Apache-2.0 / MIT (permissive Rust crate licenses: tauri, tokio,
+              tokio-tungstenite, futures-util, serde, serde_json, clap,
+              rusqlite, aes-gcm, pbkdf2, sha2, hmac, zip, flate2, url,
+              native-tls, tokio-native-tls, walkdir, chrono, uuid, windows-sys).
+  Upstream:   https://tauri.app/  |  https://crates.io/
+
+--------------------------------------------------------------------------------
+2. SQLite (via rusqlite bundled / legacy third_party/sqlite)
+--------------------------------------------------------------------------------
+
+  Purpose:    Local embedded relational database for avatar profiles, snapshots,
+              protocol routes, recipes, schedules, and audit journal.
+  License:    Public Domain
+  Upstream:   https://sqlite.org/
+
+--------------------------------------------------------------------------------
+3. Self-Implemented Material 3 UI Assets (app-ui/ebcrypto/)
+--------------------------------------------------------------------------------
+
+  Purpose:    Offline self-implemented Material 3 stylesheet system, continuous
+              corner runtime, HCT dynamic color engine, and inline SVG icons.
+  Components:
+    - Google material-color-utilities (v0.4.0) — Apache-2.0
+      Upstream: https://github.com/material-foundation/material-color-utilities
+    - Google Material Symbols (svg-400, inline SVG) — Apache-2.0
+      Upstream: https://fonts.google.com/icons
+  Notes:      Non-commercial TianHeng font files from the upstream studio
+              snapshot are explicitly EXCLUDED from Avalokite to preserve strict
+              Apache-2.0 open-source license compatibility.
+
+--------------------------------------------------------------------------------
+4. MinHook — The Minimalistic x86/x64 API Hook Library (Optional Tier 2 DLL)
+--------------------------------------------------------------------------------
+
+  Path:       third_party/minhook/ (compiled into optional AvalokiteHook.dll)
+  Purpose:    Optional Windows user-mode inline API hook module for Tier 2
+              browser-root-process enhancement, with automatic fallback to
+              Tier 3 baseline on any conflict.
+  License:    BSD 2-Clause ("Simplified BSD License")
+              Copyright (c) 2009-2017 Tsuda Kageyu.
+  Upstream:   https://github.com/TsudaKageyu/minhook
+
+--------------------------------------------------------------------------------
+5. Microsoft Edge WebView2 (System Runtime)
+--------------------------------------------------------------------------------
+
+  Purpose:    System-provided Chromium rendering engine used by Tauri v2 on
+              Windows 10/11. The Evergreen WebView2 Runtime is provided by the
+              operating system and is not redistributed by Avalokite.
+  Upstream:   https://developer.microsoft.com/en-us/microsoft-edge/webview2/
+
+--------------------------------------------------------------------------------
+6. Playwright Browser Kernels (Optional Full-Kernel Bundle Only)
+--------------------------------------------------------------------------------
+
+  The three Playwright browser builds (Chromium / Gecko / WebKit) are NOT
+  stored in the Avalokite Git repository and are omitted from slim releases.
+  When redistributed in the full-kernel bundle or fetched by the user via
+  `playwright install`, each upstream license applies:
+
+  6a. Playwright Chromium Build
+      License:  BSD 3-Clause & bundled permissive licenses (ICU, etc.)
+      Upstream: https://chromium.googlesource.com/chromium/src
+      Build:    https://github.com/microsoft/playwright
+
+  6b. Playwright Gecko / Firefox Build
+      License:  Mozilla Public License 2.0 (MPL-2.0)
+      Upstream: https://www.mozilla.org/firefox/
+      Build:    https://github.com/microsoft/playwright
+      TRADEMARK NOTICE: This is NOT official "Mozilla Firefox". "Firefox" is a
+      registered trademark of the Mozilla Foundation. Avalokite distributes the
+      Playwright build unmodified for compatibility and does not claim Mozilla
+      endorsement.
+
+  6c. Playwright WebKit Build
+      License:  LGPL-2.1 (WebKit core) & BSD 2-Clause (supporting libraries)
+      Upstream: https://webkit.org/
+      Build:    https://github.com/microsoft/playwright
+
+--------------------------------------------------------------------------------
+7. Local Studio Reuse & Clean-Room Architectural Inspirations
+--------------------------------------------------------------------------------
+
+  7a. AkashaVeil (凌空罩) — Self-Window Screen-Capture Exclusion
+      Purpose:  Zero-injection Windows `SetWindowDisplayAffinity`
+                (`WDA_EXCLUDEFROMCAPTURE` / `WDA_MONITOR` degradation & DWM
+                check) for protecting Avalokite's own desktop control window.
+      License:  Apache-2.0 (Copyright 2026 Henglie / EternalBlaze)
+      Upstream: https://github.com/Henglie/AkashaVeil
+      Notes:    Global desktop hooks and third-party capture-app hooking
+                modules from AkashaVeil are explicitly EXCLUDED.
+
+  7b. Open-Source Architectural References (Clean-Room Rust Reimplementations)
+      - CloakHQ/CloakBrowser MIT wrapper patterns (Copyright 2026 CloakHQ, MIT):
+        inspired Avalokite's loopback CDP reverse-proxy gateway, CSWSH Origin
+        guard, 30s WebSocket heartbeat, idle auto-reaping, Fitts-law smooth
+        input pacing, offline Windows manifest version probing, and CRX3
+        canonical Extension ID verification. Avalokite does NOT bundle,
+        download, or depend on CloakBrowser's proprietary anti-detect binary.
+      - boyang-hu/website-rebuild-skill (MIT): inspired Avalokite's
+        deterministic clock/RNG freeze shim, read-only offline site mirror
+        magic-byte authenticity audit, and 64x40 visual pixel diff.
+      - lightpanda-io/browser (AGPL-3.0-only, architectural inspiration ONLY —
+        100% clean-room Apache-2.0 Rust reimplementation, ZERO upstream source
+        or binary code copied): inspired Avalokite's pure-Rust zero-render Fast
+        Fetch mode, W3C WebDriver BiDi client for Firefox, Accessibility AXTree
+        budgeted SemanticTree, Accept: text/markdown content negotiation,
+        RFC 8288 Link header parsing, clean-room EasyList filtering, per-host
+        rate limiting, Mcp-Session-Id HTTP sharing, and structured PageState.
+      - Avalokite contains ZERO AGPL-3.0 or GPL-3.0 source code or binaries.
+
+================================================================================
+Disclaimer
+================================================================================
+
+Avalokite ships NO built-in black-box anti-fraud rules, proprietary anti-detect
+binaries, or fingerprint databases. All user-configured identity parameters,
+proxy rewrite rules, SSRF guards, and preload scripts are transparent and
+controlled solely by the user.

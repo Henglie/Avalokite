@@ -1,0 +1,103 @@
+# 观世音 Avalokite · .gitignore
+#
+# 两条硬规则，违反过一次就够疼：
+#   1. 注释一律独占整行。git 只认行首 #，行尾注释会被当成模式的一部分，规则静默失效。
+#   2. 构建产物的目录规则必须用前导 / 锚在仓库根。不锚的话 x64/ 会连
+#      third_party/webview2/x64/ 一起吃掉，vendored 的 WebView2 静态加载器
+#      静默漏掉，新克隆一构建就报「缺少 WebView2 静态加载器」。
+#      而且父目录一旦被排除，里面的文件用 ! 也救不回来 —— 只能从源头锚住。
+
+# ── 通用 ──
+*.log
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── AI 会话无关文件 ──
+# 项目内可能被 AI 工具自动生成的本地工作目录，不提交
+.claude/
+
+# ── 密钥 / 环境（绝不提交）──
+*.env
+.env.*
+*.pfx
+*.p12
+secrets.*
+
+# ── Rust / Tauri 构建产物（锚在仓库根）──
+/target/
+/src-tauri/target/
+
+# ── Python 缓存 ──
+__pycache__/
+*.pyc
+*.pyo
+
+# ── C / C++ / MSVC 构建产物（锚在仓库根）──
+/build/
+/out/
+/x64/
+/x86/
+/[Dd]ebug/
+/[Rr]elease/
+CMakeCache.txt
+CMakeFiles/
+.vs/
+
+# 含本机路径，别提交（CMakePresets.json 可提交）
+CMakeUserPresets.json
+
+# ── 构建中间产物（仅限 build/ 目录内）──
+# VS/MSVC 生成，不应散落在源码树里
+/build/**/*.obj
+/build/**/*.pdb
+/build/**/*.ilk
+/build/**/*.exe
+
+# ── 构建中间产物（全局文件级，可能出现在非 build 路径）──
+*.o
+*.dll
+*.lib
+*.exp
+*.tlog
+*.aps
+*.idb
+
+# ── IDE ──
+.idea/
+.vscode/
+*.user
+*.suo
+
+# ── 发布 / 内部 ──
+/dist/
+/临时/
+/快照*/
+
+# 项目内部大脑，含未发布计划，不进公开仓库
+PROGRESS.md
+
+# ── 文档目录：可提交，不忽略 ──
+# docs/ 不在忽略规则内，新文档正常进仓库
+
+# ── 浏览器内核库：约 1GB 二进制，绝不进 git ──
+# Playwright 的 chromium/firefox/webkit 构建，发版时打进「全内核版」zip。
+# 获取方式与目录约定见 PROGRESS.md「内核库」一节。
+/kernels/
+
+# ── 项目专属：化身运行时数据，绝不进仓库 ──
+# 化身数据目录默认在 %LOCALAPPDATA%\Avalokite\profiles\，
+# 但开发期可能软链到项目内，这里兜底一层。
+/profiles/
+
+# 打包导出的化身合集，含 Cookie 登录态
+*.avpack
+
+# ── vendored 依赖必须进仓库（放最后，覆盖上面的全局文件级规则）──
+# 上面 *.dll / *.lib 之类会误伤 third_party，这里救回来。
+# third_party/minhook/ 等关键依赖靠本行确保不被忽略。
+!third_party/**
+*.obj
+启动无限克劳德.ps1

@@ -1,0 +1,30 @@
+/*
+ * fonts.css - Local-first typography and inline SVG icon container.
+ *
+ * 1. UI icons: inline SVG (src/ui/icons.js, Material Symbols Rounded 400, Apache-2.0).
+ *    Zero network requests, zero font flash, currentColor theming.
+ * 2. Content typography: pure system UI + CJK sans-serif stack (Apache-2.0 compliant;
+ *    non-commercial third-party CJK font subsets stripped).
+ */
+
+/* ============ UI Icon Container (.msym) ============ */
+.msym {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.25em;
+  height: 1.25em;
+  line-height: 1;
+  user-select: none;
+  flex: none;
+}
+.msym > svg {
+  width: 1em;
+  height: 1em;
+  display: block;
+}
+
+:root {
+  --font-content: "Segoe UI", "Microsoft YaHei UI", "PingFang SC", system-ui, sans-serif;
+  --font-features: "ccmp" 1, "calt" 1, "liga" 1;
+}

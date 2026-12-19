@@ -1,0 +1,129 @@
+/* Shared M3 control geometry. Page-specific range/tab skins are overridden here. */
+input[type="checkbox"]:not(.switch input) {
+  appearance: none; -webkit-appearance: none; display: inline-block;
+  position: relative; width: 18px; height: 18px; min-width: 18px;
+  margin: 0; vertical-align: middle; flex: none; cursor: pointer;
+  border: 1px solid var(--outline); border-radius: var(--r-xs);
+  background: var(--surface); color: var(--on-primary);
+}
+input[type="checkbox"]:not(.switch input):checked { background: var(--primary); border-color: var(--primary); }
+input[type="checkbox"]:not(.switch input)::before {
+  content: ""; position: absolute; left: 5px; top: 2px; width: 4px; height: 8px;
+  border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); opacity: 0;
+}
+input[type="checkbox"]:not(.switch input):checked::before { opacity: 1; }
+input[type="checkbox"]:not(.switch input):focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+input[type="checkbox"]:disabled { cursor: not-allowed; }
+input[type="range"].m3-slider {
+  appearance: none; -webkit-appearance: none; width: 100%; min-width: 0;
+  height: 44px; margin: 0; padding: 0; border: 0; background: transparent;
+  accent-color: var(--primary); cursor: pointer; --range-direction: to right;
+}
+html[dir="rtl"] input[type="range"].m3-slider { --range-direction: to left; }
+input[type="range"].m3-slider::-webkit-slider-runnable-track {
+  height: 8px; border-radius: var(--r-full);
+  background: linear-gradient(var(--range-direction), var(--primary) 0% var(--range-progress, 0%), var(--range-track) var(--range-progress, 0%) 100%);
+}
+input[type="range"].m3-slider::-moz-range-track {
+  height: 8px; border-radius: var(--r-full);
+  background: linear-gradient(var(--range-direction), var(--primary) 0% var(--range-progress, 0%), var(--range-track) var(--range-progress, 0%) 100%);
+}
+input[type="range"].m3-slider::-moz-range-progress { background: transparent; }
+input[type="range"].m3-slider::-webkit-slider-thumb {
+  appearance: none; -webkit-appearance: none; width: 6px; height: 28px; margin-top: -10px;
+  border: 0; border-radius: 3px; background: var(--primary); box-shadow: 0 0 0 4px var(--surface-2);
+  transition: height var(--dur-short) var(--ease), margin-top var(--dur-short) var(--ease);
+}
+input[type="range"].m3-slider::-moz-range-thumb {
+  width: 6px; height: 28px; border: 0; border-radius: 3px; background: var(--primary);
+  box-shadow: 0 0 0 4px var(--surface-2); transition: height var(--dur-short) var(--ease);
+}
+input[type="range"].m3-slider:active::-webkit-slider-thumb { height: 32px; margin-top: -12px; }
+input[type="range"].m3-slider:active::-moz-range-thumb { height: 32px; }
+input[type="range"].m3-slider:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; border-radius: var(--r-sm); }
+input[type="range"].m3-slider:disabled { cursor: not-allowed; opacity: .38; }
+
+.m3-segmented {
+  --segment-height: 36px;
+  position: relative; isolation: isolate; display: flex; align-items: center;
+  flex-wrap: nowrap; gap: 4px; padding: 4px; border: 0; border-radius: var(--r-full);
+  width: fit-content; max-width: 100%; min-width: 0; flex-shrink: 0;
+  overflow-x: auto; overflow-y: hidden; scrollbar-width: none;
+  background: var(--control-track); white-space: nowrap;
+}
+.m3-segmented::-webkit-scrollbar { display: none; }
+.m3-segmented > button {
+  position: relative; z-index: 1; display: inline-flex; align-items: center; justify-content: center;
+  gap: 6px; flex: 0 0 auto; height: var(--segment-height); min-height: var(--segment-height);
+  padding: 0 16px; border: 0; border-radius: var(--r-full); background: transparent;
+  color: var(--on-surface-var); font-size: var(--fs-sm); font-weight: 500; white-space: nowrap;
+  transition: color var(--dur-short) var(--ease), background var(--dur-short) var(--ease);
+}
+.m3-segmented > button:hover { background: color-mix(in srgb, var(--on-surface) 8%, transparent); }
+.m3-segmented > button.on, .m3-segmented > button.active, .m3-segmented > button[aria-selected="true"] {
+  background: transparent; color: var(--on-primary); font-weight: 600;
+}
+.m3-segmented > button:focus-visible { outline-offset: -3px; }
+.m3-segment-thumb {
+  position: absolute; left: 0; z-index: 0; border-radius: var(--r-full);
+  background: var(--primary); pointer-events: none;
+  transition: width var(--dur-3) var(--ease);
+}
+.m3-segment-thumb[hidden] { display: none; }
+.ds-depth-row.m3-segmented, .fam-seg.m3-segmented { width: 100%; }
+.ds-depth-row.m3-segmented > button { flex: 1 0 auto; }
+.io-coding-seg.m3-segmented { --segment-height: 28px; width: 100%; }
+.io-coding-seg.m3-segmented > button { flex: 1 1 auto; min-width: 0; font-size: var(--fs-xs); padding-inline: 8px; }
+@media (max-width: 600px) {
+  .io-coding-seg.m3-segmented > button { padding-inline: 4px; }
+}
+@media (pointer: coarse) {
+  .m3-segmented { --segment-height: 40px; }
+  .io-coding-seg.m3-segmented { --segment-height: 36px; }
+}
+@media (forced-colors: active) {
+  input[type="range"].m3-slider::-webkit-slider-runnable-track { background: GrayText; }
+  input[type="range"].m3-slider::-moz-range-track { background: GrayText; }
+  input[type="range"].m3-slider::-webkit-slider-thumb { background: Highlight; }
+  input[type="range"].m3-slider::-moz-range-thumb { background: Highlight; }
+  .m3-segmented { border: 1px solid CanvasText; }
+  .m3-segment-thumb { background: Highlight; forced-color-adjust: none; }
+  .m3-segmented > button.on, .m3-segmented > button.active { color: HighlightText; }
+}
+
+/* ---- 全站统一原生下拉：对齐配方「载入预设配方…」（field-bg + outline + r-md + 原生箭头） ---- */
+select:not([multiple]) {
+  appearance: auto;
+  -webkit-appearance: auto;
+  min-height: 40px;
+  padding: 0 var(--sp-3);
+  background: var(--field-bg);
+  border: 1px solid var(--outline);
+  border-radius: var(--r-md);
+  color: var(--on-surface);
+  font-family: var(--font);
+  font-size: var(--fs-sm);
+  cursor: pointer;
+}
+select:not([multiple]):hover { border-color: var(--primary); }
+select:not([multiple]):focus-visible { outline: 2px solid var(--primary); outline-offset: -1px; }
+/* 紧凑场景（I/O 工具栏）保留原高度，其余外观仍由上面的统一规则决定 */
+select.io-coding-select { height: 36px; min-height: 36px; }
+@media (pointer: coarse) { select.io-coding-select { height: 44px; min-height: 44px; } }
+/* 第 4 位"更多视图"：按钮显示当前选中项并高亮，点开才展开列表（escaped 也在列表内） */
+.io-coding-seg { position: relative; }
+.io-coding-view-more { white-space: nowrap; }
+.io-coding-more-menu {
+  position: absolute; top: calc(100% + 4px); right: 0; z-index: 40;
+  display: flex; flex-direction: column; min-width: 132px; padding: 4px;
+  background: var(--surface, #fff); color: var(--text, inherit);
+  border: 1px solid var(--border, #d0d0d0); border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .16);
+}
+.io-coding-more-menu[hidden] { display: none; }
+.io-coding-more-item {
+  text-align: left; padding: 6px 10px; background: transparent; border: 0;
+  border-radius: 6px; cursor: pointer; font-size: var(--fs-xs); color: inherit;
+}
+.io-coding-more-item:hover { background: var(--hover, rgba(0, 0, 0, .06)); }
+.io-coding-more-item.on { font-weight: 600; }

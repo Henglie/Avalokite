@@ -1,0 +1,35 @@
+{
+  "name": "@avalokite/sdk",
+  "version": "0.0.2",
+  "description": "Zero-dependency JavaScript/TypeScript SDK for the Avalokite (观世音) multi-avatar browser hypervisor Pumen HTTP protocol.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "./index.mjs",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.mjs"
+    }
+  },
+  "files": [
+    "index.mjs",
+    "index.d.ts",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node test.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "avalokite",
+    "browser",
+    "hypervisor",
+    "cdp",
+    "playwright",
+    "mcp",
+    "automation"
+  ]
+}
